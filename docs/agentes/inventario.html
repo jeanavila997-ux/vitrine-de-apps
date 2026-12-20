@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sessão 1 — Inventário do Agente</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topo">
+  <h1>🧰 Sessão 1 — Inventário do Agente</h1>
+  <div class="sub">Skills · habilidades · plugins (MCP) · comandos · prompts · pastas — organizados por categoria, subcategoria, nome, descrição e comandos</div>
+  <div class="autor">👤 Jean Avila</div>
+  <nav class="secoes">
+    <a href="index.html">Hub</a>
+    <a class="ativo" href="inventario.html">1. Inventário</a>
+    <a href="projetos.html">2. Projetos</a>
+    <a href="top20.html">3. Top 20</a>
+    <a href="plano.html">4. Plano</a>
+  </nav>
+</header>
+<main>
+
+<h2>Categoria 1 — Leitura &amp; Exploração</h2>
+<table class="tabela">
+<tr><th>Subcategoria</th><th>Nome</th><th>Descrição</th><th>Comandos / uso completo</th></tr>
+<tr><td rowspan="3">Arquivos</td><td><code>read</code></td><td>Lê arquivos, pastas, URLs, PDF, DOCX, XLSX, EPUB, imagens, notebooks e bancos SQLite.</td><td><code>read "caminho":50-100</code> · <code>:raw</code> verbatim · <code>:-60</code> últimas linhas · URLs devolvem texto/HTML</td></tr>
+<tr><td><code>glob</code></td><td>Encontra arquivos por padrão (<code>*.ts</code>, <code>{a,b}</code>, exclusões <code>!</code>).</td><td><code>glob "src/**/*.ts;!**/*.test.ts"</code></td></tr>
+<tr><td><code>find</code></td><td>Busca por comportamento — descreve em português e recebe arquivos + linhas.</td><td><code>find "onde renova o token de sessão"</code></td></tr>
+<tr><td>Texto</td><td><code>grep</code></td><td>Regex sobre workspace ou arquivos, respeita .gitignore.</td><td><code>grep "function main" --path src --case</code></td></tr>
+<tr><td>Docs do agente</td><td><code>help://</code></td><td>Manual interno de ferramentas (fonte da verdade).</td><td><code>read "help://read/sources"</code></td></tr>
+</table>
+
+<h2>Categoria 2 — Edição &amp; Escrita</h2>
+<table class="tabela">
+<tr><th>Subcategoria</th><th>Nome</th><th>Descrição</th><th>Comandos / uso completo</th></tr>
+<tr><td>Arquivo novo</td><td><code>write</code></td><td>Cria ou substitui arquivo inteiro.</td><td><code>write &lt;path&gt; &lt;conteúdo&gt;</code> — também membro de arquivos e tabelas SQLite</td></tr>
+<tr><td>Edição precisa</td><td><code>edit</code></td><td>Substituições literais com âncoras <code>@@:find / @@:rep</code>, inserções <code>@@:before/@:after</code>, multi-arquivo por chamada.</td><td><code>@@:open arq.py</code> → <code>@@:find</code> … <code>@@:rep</code></td></tr>
+<tr><td>Codemod</td><td><code>ast_edit</code></td><td>Renames/transformações conscientes de AST (preferido em refactors em massa).</td><td><code>ast_edit --help</code></td></tr>
+</table>
+
+<h2>Categoria 3 — Execução &amp; Automação</h2>
+<table class="tabela">
+<tr><th>Subcategoria</th><th>Nome</th><th>Descrição</th><th>Comandos / uso completo</th></tr>
+<tr><td>Shell</td><td><code>bash</code></td><td>Bash 5.3 persistente com ~100 coreutils embutidos (curl, jq, git, sed, awk…), jobs em background com <code>proc://</code> e serviços supervisionados.</td><td><code>bash {command}</code> · <code>name=</code> + <code>ready={log|port}</code> para serviços · <code>notify="regex"</code> · <code>timeout=</code></td></tr>
+<tr><td>Scripts</td><td><code>eval</code></td><td>Células Python e Bun/JS com estado persistente e helpers (<code>sh</code>, <code>wait</code>, <code>judge</code>…).</td><td><code>eval language=py|js {code}</code></td></tr>
+<tr><td>Subagentes</td><td><code>task</code></td><td>Esquadrões paralelos: <code>task</code> (geral), <code>scout</code> (pesquisa), <code>reviewer</code>/<code>security-reviewer</code> (revisão), <code>sonic</code> (mecânico).</td><td><code>tasks[] {agent, task, context, solutionSpace}</code> + <code>wait</code></td></tr>
+<tr><td>Plano</td><td><code>todo</code></td><td>Lista de tarefas com fases, rastreada durante o trabalho.</td><td><code>todo op=init|start|done|append|view</code></td></tr>
+<tr><td>Usuário</td><td><code>ask</code></td><td>Formulário HTML nativo (radios, checkboxes, <code>booldeck</code>) para decisões.</td><td><code>ask {html}</code></td></tr>
+<tr><td>Web</td><td><code>web_search</code> / <code>web_fetch</code></td><td>Busca e extração de página em tempo real (Ollama local).</td><td><code>web_search "consulta"</code> · <code>web_fetch URL</code></td></tr>
+<tr><td>Código</td><td><code>lsp</code> / <code>debug</code></td><td>Definições, referências, hover do LSP e depuração DAP de processos rodando.</td><td><code>lsp --help</code> · <code>debug --help</code></td></tr>
+<tr><td>Controle</td><td><code>wait</code> / <code>proc://</code></td><td>Espera por jobs/serviços/agentes; status e cancelamento via <code>proc://&lt;id&gt;/kill</code>.</td><td><code>wait</code> · <code>read "proc://&lt;id&gt;/streams"</code></td></tr>
+<tr><td>Serviços</td><td><code>o2ctl</code></td><td>Lista, monitora, reinicia e desmonta serviços próprios; monta MCP on the fly.</td><td><code>o2ctl services add|list|status|logs|stop</code> · <code>o2ctl mcp mount &lt;nome&gt; -- &lt;cmd&gt;</code></td></tr>
+</table>
+
+<h2>Categoria 4 — Plugins (servidores MCP)</h2>
+<table class="tabela">
+<tr><th>Subcategoria</th><th>Nome</th><th>Descrição</th><th>Comandos / uso completo</th></tr>
+<tr><td>Hardware/GPU</td><td><strong>nvidia-app</strong> (11 tools)</td><td>Controla NVIDIA App: jogos, driver, overlay, gravação, filtros RTX, stats de desempenho.</td><td><code>mcp__nvidia_app_nvapp_client_get_applications</code>, <code>…get_driver_status</code>, <code>…set_game_optimization</code>, <code>nvapp_overlay_capture</code>, <code>…configure_stats</code> (+6)</td></tr>
+<tr><td>Memória</td><td><strong>agent-memory</strong> (14 tools)</td><td>Memória persistente entre sessões: salvar, buscar, lembrar prompts e timelines.</td><td><code>mcp-agent_memory --help</code> (14 subcomandos)</td></tr>
+<tr><td>PC</td><td><strong>mestre-do-pc</strong> (863 tools)</td><td>Controle completo do PC: abrir apps, browser, admin, backup, busca, chmod, chrome, cli…</td><td><code>mcp-mestre-do-pc --help</code> (grupos: abrir, adm, admin, agentes, backup, browser, busca, chrome, cli…)</td></tr>
+<tr><td>Qualquer</td><td><code>o2ctl mcp mount</code></td><td>Monta um servidor MCP stdio/URL novo na sessão, com env e --cwd.</td><td><code>o2ctl mcp mount &lt;nome&gt; -- &lt;cmd&gt; [args]</code> · <code>--url</code> · <code>--header</code> · <code>--replace</code></td></tr>
+</table>
+
+<h2>Categoria 5 — Skills &amp; Prompt-Engenharia</h2>
+<table class="tabela">
+<tr><th>Subcategoria</th><th>Nome</th><th>Descrição</th><th>Comandos / uso completo</th></tr>
+<tr><td>Skill instalada</td><td><strong>analista-noticias</strong></td><td>Pesquisa e analisa notícias, compilando relatório organizado por tema, inclusive comparando a cobertura de cada veículo.</td><td>Ativa-se com pedidos de <em>resumo de notícias / manchetes do dia / cobertura de assunto</em>; fonte: <code>skill://analista-noticias</code></td></tr>
+<tr><td>Perspectiva</td><td><code>agent_memory</code> (eval)</td><td>Persistir, buscar e reutilizar memórias/sessões/prompts/timelines entre trabalhos.</td><td><code>read "help://eval/agent_memory"</code></td></tr>
+<tr><td>Julgamento</td><td><code>judge</code> / <code>judge_batch</code></td><td>Classificação e avaliação em massa via modelos.</td><td><code>read "help://eval/judge"</code></td></tr>
+<tr><td>Subagentes</td><td><code>agent</code> / <code>workpool</code></td><td>Agentes em background e ondas de execução (DAG).</td><td><code>read "help://eval/agents"</code></td></tr>
+<tr><td>Commit</td><td><code>commit</code></td><td>Commits seletivos capturando só suas linhas num worktree compartilhado.</td><td><code>d = await commit.draft(); await d.commit("msg", [...])</code></td></tr>
+<tr><td>Binários</td><td><code>dsm</code></td><td>Análise de binários, banco de dados de desmontagem.</td><td><code>read "help://eval/dsm"</code></td></tr>
+<tr><td>Navegador</td><td><code>browser</code></td><td>Dirige abas reais — relay do Chrome do usuário ou navegador isolado.</td><td><code>await browser.open({name, url})</code> · <code>app:"auto"</code></td></tr>
+<tr><td>Orçamento</td><td><code>budget</code></td><td>Instalações e utilidades de setup.</td><td><code>read "help://eval/helpers"</code></td></tr>
+</table>
+
+<h2>Categoria 6 — Sistema de Arquivos &amp; Histórico (URIs internos)</h2>
+<table class="tabela">
+<tr><th>Subcategoria</th><th>Nome</th><th>Descrição</th></tr>
+<tr><td>Transcrições</td><td><code>history://&lt;id&gt;</code> · <code>session://&lt;id&gt;</code></td><td>Histórico de transcrições e sessões passadas com filtros <code>?detail=brief&amp;turns=-5&amp;budget=4000</code>.</td></tr>
+<tr><td>Artefatos</td><td><code>local://&lt;name&gt;.md</code> · <code>local://&lt;N&gt;.log</code></td><td>Artefatos compartilhados e spill de saídas grandes, paginados com <code>:N-M</code>.</td></tr>
+<tr><td>Jobs</td><td><code>proc://&lt;id&gt;</code></td><td>Status e saída de jobs/agentes/serviços em execução.</td></tr>
+<tr><td>Config</td><td><code>cfg://&lt;ns&gt;/&lt;key&gt;</code></td><td>Ler/alterar settings da sessão — <code>…/save</code> persiste, <code>record</code> aceita patch JSON.</td></tr>
+<tr><td>Remotos</td><td><code>ssh://host/&lt;path&gt;</code></td><td>Arquivos remotos UTF-8 para leitura/escrita/grep.</td></tr>
+<tr><td>Git</td><td><code>git://status|log|diff|branch|tag|show</code></td><td>Visão completa de repositórios por URI, sem comandos git manuais.</td></tr>
+<tr><td>MCP</td><td><code>mcp://</code></td><td>Lista recursos de cada servidor MCP conectado.</td></tr>
+<tr><td>Doc interna</td><td><code>omp://</code></td><td>Documentação do harness.</td></tr>
+</table>
+
+<h2>Categoria 7 — Pastas importantes do agente</h2>
+<table class="tabela">
+<tr><th>Pasta</th><th>Função</th></tr>
+<tr><td><code>C:\Users\Jean\CLAUDE.md</code> / <code>AGENTS.md</code></td><td>Memória global de agentes: preferências, hardware, toolchain, quirkens e pendências (versionadas no repo <em>maquina-config</em>).</td></tr>
+<tr><td><code>C:\Users\Jean\InfoMaquina\</code></td><td>Inventário de apps, hardware, manutenção e diagnósticos.</td></tr>
+<tr><td><code>C:\Users\Jean\scripts\</code></td><td>Scripts de manutenção: update-deps, cleanup, backup-d, manutencao, start-9router, sync-codex-skills…</td></tr>
+<tr><td><code>D:\Jean\</code></td><td>Área de projetos e artefatos do Jean no disco D (aqui foi criada a <strong>Vitrine Agentes</strong>).</td></tr>
+<tr><td><code>D:\materia-medica</code></td><td>Vault Obsidian versionado como repositório próprio.</td></tr>
+</table>
+
+<div class="card">
+  <h3>Nota honesta</h3>
+  <p>Este inventário reflete as ferramentas e permissões desta sessão de agente (19/12/2026). O repositório <strong>indice-agentes</strong> do perfil é o registro oficial de tools/skills/prompts a testar — sugestão: linkar este inventário lá via <code>readme.md</code>.</p>
+</div>
+</main>
+<div class="rodape">Sessão 1 · Inventário do Agente · Vitrine Agentes · 2026</div>
+</body>
+</html>

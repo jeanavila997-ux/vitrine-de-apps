@@ -1,0 +1,22 @@
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+
+# Editor / ferramentas
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Builds e temporários (site é estático puro, mas protege por segurança)
+node_modules/
+dist/
+.cache/
+*.log
+tmp/
+
+# Backup locais na hora de editar (evita enviar arquivos ~index.html.html)
+*.bak
+*~
